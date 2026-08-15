@@ -1,0 +1,160 @@
+---
+const year = new Date().getFullYear();
+
+// TODO: Platzhalter-Name – vor Launch durch echten Namen/Firmennamen ersetzen
+const name = 'Max Mustermann';
+
+// TODO: href="#" sind Platzhalter – vor Launch durch echte Profil-URLs ersetzen
+const socialLinks = [
+	{
+		label: 'LinkedIn',
+		href: '#',
+		icon: 'M6.94 8.5H4.06V19h2.88V8.5ZM5.5 4.5a1.67 1.67 0 1 0 0 3.34 1.67 1.67 0 0 0 0-3.34ZM19.94 19h-2.88v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V19h-2.88V8.5h2.76v1.43h.04c.38-.73 1.33-1.5 2.75-1.5 2.94 0 3.24 1.93 3.24 4.44V19Z',
+	},
+	{
+		label: 'GitHub',
+		href: '#',
+		icon: 'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z',
+	},
+	{
+		label: 'Instagram',
+		href: '#',
+		icon: 'M12 2.16c2.67 0 2.99.01 4.04.06 1.05.05 1.77.21 2.4.46.65.25 1.2.6 1.75 1.15.55.55.9 1.1 1.15 1.75.25.63.41 1.35.46 2.4.05 1.05.06 1.37.06 4.04s-.01 2.99-.06 4.04c-.05 1.05-.21 1.77-.46 2.4a4.9 4.9 0 0 1-1.15 1.75 4.9 4.9 0 0 1-1.75 1.15c-.63.25-1.35.41-2.4.46-1.05.05-1.37.06-4.04.06s-2.99-.01-4.04-.06c-1.05-.05-1.77-.21-2.4-.46a4.9 4.9 0 0 1-1.75-1.15 4.9 4.9 0 0 1-1.15-1.75c-.25-.63-.41-1.35-.46-2.4-.05-1.05-.06-1.37-.06-4.04s.01-2.99.06-4.04c.05-1.05.21-1.77.46-2.4.25-.65.6-1.2 1.15-1.75a4.9 4.9 0 0 1 1.75-1.15c.63-.25 1.35-.41 2.4-.46 1.05-.05 1.37-.06 4.04-.06ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.25a3.25 3.25 0 1 1 0-6.5 3.25 3.25 0 0 1 0 6.5Zm5.2-8.45a1.17 1.17 0 1 0 0-2.34 1.17 1.17 0 0 0 0 2.34Z',
+	},
+];
+
+const pageLinks = [{ label: 'Über Mich', href: '/ueber-mich' }];
+
+// TODO: /impressum und /datenschutz existieren noch nicht – Seiten müssen vor Live-Schaltung erstellt werden
+const legalLinks = [
+	{ label: 'Impressum', href: '/impressum' },
+	{ label: 'Datenschutz', href: '/datenschutz' },
+];
+---
+
+<footer class="site-footer">
+	<div class="container footer-inner">
+		<p class="copyright">© {year} {name}. Alle Rechte vorbehalten.</p>
+
+		<div class="footer-links">
+			<nav class="social-links" aria-label="Social Media">
+				{
+					socialLinks.map((social) => (
+						<a href={social.href} aria-label={social.label}>
+							<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path d={social.icon} />
+							</svg>
+						</a>
+					))
+				}
+			</nav>
+
+			<nav class="legal-links" aria-label="Seiten">
+				{
+					pageLinks.map((link) => (
+						<a href={link.href}>{link.label}</a>
+					))
+				}
+			</nav>
+
+			<nav class="legal-links" aria-label="Rechtliches">
+				{
+					legalLinks.map((link, index) => (
+						<>
+							{index > 0 && <span class="divider" aria-hidden="true">·</span>}
+							<a href={link.href}>{link.label}</a>
+						</>
+					))
+				}
+			</nav>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.footer-inner {
+		padding-block: 2rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+	}
+
+	.copyright {
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+	}
+
+	.footer-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.social-links {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.social-links a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border-radius: var(--radius-md);
+		color: var(--color-text-muted);
+		transition: color 0.15s ease, background-color 0.15s ease;
+	}
+
+	.social-links a:hover {
+		color: var(--color-accent);
+		background: rgba(129, 140, 248, 0.12);
+	}
+
+	.social-links svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	.legal-links {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.9rem;
+	}
+
+	.legal-links a {
+		color: var(--color-text-muted);
+		text-decoration: none;
+	}
+
+	.legal-links a:hover {
+		color: var(--color-text);
+		text-decoration: underline;
+	}
+
+	.divider {
+		color: var(--color-border);
+	}
+
+	@media (max-width: 640px) {
+		.footer-inner {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.footer-links {
+			width: 100%;
+			justify-content: space-between;
+		}
+	}
+</style>

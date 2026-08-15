@@ -1,0 +1,23 @@
+# Abhängigkeiten
+node_modules/
+
+# Build-Ausgabe
+dist/
+.output/
+
+# Umgebungsvariablen (falls du später API-Keys etc. brauchst)
+.env
+.env.production
+
+# Astro-eigene Cache-/Build-Dateien
+.astro/
+
+# Editor/OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

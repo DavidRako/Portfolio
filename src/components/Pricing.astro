@@ -1,0 +1,191 @@
+---
+// TODO: Alle Preise sind Platzhalter und müssen vor dem Launch durch echte Kalkulationen ersetzt werden
+const packages = [
+	{
+		title: 'Landingpage',
+		description:
+			'Ideal für Selbstständige oder Produkt- und Kampagnen-Launches, die mit einer fokussierten Seite schnell online gehen wollen.',
+		price: 'ab 800 €', // TODO: Platzhalter-Preis anpassen
+		features: [
+			'1 Seite, individuelles Design',
+			'Responsive für alle Geräte',
+			'1 Revisionsrunde',
+			'Lieferzeit: ca. 1–2 Wochen',
+		],
+		featured: false,
+	},
+	{
+		title: 'Business-Website',
+		description:
+			'Der mehrseitige Unternehmensauftritt für Firmen und Selbstständige, die sich professionell präsentieren wollen.',
+		price: '1.500 € – 3.500 €', // TODO: Platzhalter-Preis anpassen
+		features: [
+			'Bis zu 5 Seiten (Start, Leistungen, Über uns, Kontakt, ...)',
+			'Responsive Design & SEO-Grundlagen',
+			'2 Revisionsrunden',
+			'Kontaktformular inklusive',
+			'Lieferzeit: ca. 3–4 Wochen',
+		],
+		featured: true,
+	},
+	{
+		title: 'Web-App / Individualprojekt',
+		description:
+			'Für individuelle Anwendungen mit eigener Logik, Datenanbindung oder Nutzerverwaltung – Umfang und Preis nach Absprache.',
+		price: 'ab 4.500 € (individuelles Angebot)', // TODO: Platzhalter-Preis anpassen
+		features: [
+			'Individuelle Konzeption & Architektur',
+			'Backend-/API-Anbindung nach Bedarf',
+			'Iterative Entwicklung mit Feedback-Runden',
+			'Lieferzeit: projektabhängig',
+		],
+		featured: false,
+	},
+	{
+		title: 'Wartung & Support',
+		description:
+			'Laufende Pflege für bestehende Websites – Updates, kleinere Anpassungen und ein fester Ansprechpartner bei Fragen.',
+		price: 'ab 60 € / Monat', // TODO: Platzhalter-Preis anpassen
+		features: [
+			'Regelmäßige Updates & Sicherheitschecks',
+			'Kleinere Content-/Textanpassungen',
+			'Priorisierter Support per E-Mail',
+			'Monatlich kündbar',
+		],
+		featured: false,
+	},
+];
+---
+
+<section class="pricing" id="arbeitspakete" data-animate>
+	<div class="container">
+		<h2>Arbeitspakete</h2>
+		<p class="intro">
+			Feste Pakete für den typischen Bedarf – als Orientierung. Nach einem kurzen
+			Kennenlerngespräch schnüren wir gemeinsam das passende Paket für dein Projekt.
+		</p>
+
+		<div class="grid">
+			{
+				packages.map((pkg) => (
+					<article class:list={['plan', { featured: pkg.featured }]}>
+						{pkg.featured && <span class="badge">Beliebteste Wahl</span>}
+						<h3>{pkg.title}</h3>
+						<p class="plan-desc">{pkg.description}</p>
+						{/* TODO: Platzhalter-Preis – vor Veröffentlichung durch echte Kalkulation ersetzen */}
+						<p class="price">{pkg.price}</p>
+						<ul class="features">
+							{pkg.features.map((feature) => (
+								<li>{feature}</li>
+							))}
+						</ul>
+						<a href="#kontakt" class="btn btn-primary">
+							Jetzt anfragen
+						</a>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.pricing {
+		padding-block: 5rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	h2 {
+		font-size: clamp(1.8rem, 3vw, 2.4rem);
+	}
+
+	.intro {
+		color: var(--color-text-muted);
+		max-width: 60ch;
+		margin-top: 1rem;
+		font-size: 1.05rem;
+	}
+
+	.grid {
+		margin-top: 3rem;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: 1.5rem;
+		align-items: stretch;
+	}
+
+	.plan {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		padding: 1.75rem;
+	}
+
+	.plan.featured {
+		border-color: var(--color-accent);
+		background: linear-gradient(180deg, rgba(129, 140, 248, 0.1), var(--color-surface) 65%);
+	}
+
+	.badge {
+		position: absolute;
+		top: -0.75rem;
+		left: 1.75rem;
+		background: var(--color-accent-strong);
+		color: #ffffff;
+		font-size: 0.75rem;
+		font-weight: 600;
+		padding: 0.3rem 0.75rem;
+		border-radius: 999px;
+	}
+
+	.plan h3 {
+		font-size: 1.15rem;
+		margin-bottom: 0.6rem;
+	}
+
+	.plan-desc {
+		color: var(--color-text-muted);
+		font-size: 0.95rem;
+	}
+
+	.price {
+		margin-top: 1.25rem;
+		font-size: 1.4rem;
+		font-weight: 700;
+		color: var(--color-text);
+	}
+
+	.features {
+		margin-top: 1.25rem;
+		margin-bottom: 1.75rem;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		flex-grow: 1;
+	}
+
+	.features li {
+		position: relative;
+		padding-left: 1.5rem;
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+	}
+
+	.features li::before {
+		content: '✓';
+		position: absolute;
+		left: 0;
+		color: var(--color-accent);
+		font-weight: 700;
+	}
+
+	.plan .btn {
+		margin-top: auto;
+		align-self: flex-start;
+	}
+</style>

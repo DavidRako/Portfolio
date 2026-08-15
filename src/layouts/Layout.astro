@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+// TODO: Titel/Beschreibung später an deinen echten Namen bzw. Firmennamen anpassen
+const {
+	title = 'Web-Entwicklung & Design – Freiberuflicher Entwickler',
+	description = 'Ich entwickle moderne, schnelle und zugängliche Websites für Unternehmen und Selbstständige.',
+} = Astro.props;
+
+// TODO: canonicalURL sollte auf Astro.site basieren, sobald in astro.config.mjs eine echte Domain gesetzt ist
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+
+		<title>{title}</title>
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<!-- TODO: echtes OG-Bild ergänzen (empfohlene Größe 1200x630px) unter public/og-image.jpg -->
+		<meta property="og:image" content={new URL('/og-image.jpg', Astro.site)} />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+	</head>
+	<body>
+		<Header />
+		<slot />
+		<Footer />
+
+		<script>
+			import '../scripts/scroll-reveal.js';
+		</script>
+	</body>
+</html>

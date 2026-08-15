@@ -1,0 +1,136 @@
+---
+// TODO: Icons durch dein eigenes Icon-Set ersetzen (z. B. Heroicons/Lucide) – aktuell nur Platzhalter
+const services = [
+	{
+		title: 'Webentwicklung',
+		description:
+			'Individuelle, performante Websites und Web-Apps mit modernen Frameworks – von der Landingpage bis zur komplexen Anwendung.',
+		icon: 'code',
+	},
+	{
+		title: 'Frontend-Design',
+		description:
+			'Durchdachte, responsive Interfaces mit klarer visueller Sprache – gestaltet für gute Nutzerführung auf allen Geräten.',
+		icon: 'layout',
+	},
+	{
+		title: 'Performance-Optimierung',
+		description:
+			'Analyse und Optimierung von Ladezeiten, Core Web Vitals und Code-Qualität für schnellere, effizientere Websites.',
+		icon: 'bolt',
+	},
+	{
+		title: 'Beratung',
+		description:
+			'Technische Beratung zu Architektur, Tooling und Umsetzung – damit dein Projekt von Anfang an auf einem soliden Fundament steht.',
+		icon: 'chat',
+	},
+];
+---
+
+<section class="services" id="leistungen" data-animate>
+	<div class="container">
+		<h2>Leistungen</h2>
+		<p class="intro">
+			Von der ersten Konzeption bis zum laufenden Betrieb – hier ein Überblick über die
+			Bereiche, in denen ich dich unterstützen kann.
+		</p>
+
+		<div class="grid">
+			{
+				services.map((service) => (
+					<article class="card">
+						<div class="card-icon" aria-hidden="true">
+							{service.icon === 'code' && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+									<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6.5l-3 11" stroke-linecap="round" stroke-linejoin="round" />
+								</svg>
+							)}
+							{service.icon === 'layout' && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+									<rect x="3.5" y="4" width="17" height="16" rx="2" />
+									<path d="M3.5 9.5h17M8.5 9.5v10" stroke-linecap="round" />
+								</svg>
+							)}
+							{service.icon === 'bolt' && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+									<path d="M13 3L5 13h5l-1 8 8-10h-5l1-8z" stroke-linecap="round" stroke-linejoin="round" />
+								</svg>
+							)}
+							{service.icon === 'chat' && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+									<path
+										d="M4 5.5h16v10.5H9l-4 3.5v-3.5H4z"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							)}
+						</div>
+						<h3>{service.title}</h3>
+						<p>{service.description}</p>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.services {
+		padding-block: 5rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	h2 {
+		font-size: clamp(1.8rem, 3vw, 2.4rem);
+	}
+
+	.intro {
+		color: var(--color-text-muted);
+		max-width: 60ch;
+		margin-top: 1rem;
+		font-size: 1.05rem;
+	}
+
+	.grid {
+		margin-top: 3rem;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+		gap: 1.5rem;
+	}
+
+	.card {
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		padding: 1.75rem;
+	}
+
+	.card-icon {
+		width: 44px;
+		height: 44px;
+		border-radius: var(--radius-md);
+		background: rgba(129, 140, 248, 0.12);
+		color: var(--color-accent);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 1.25rem;
+	}
+
+	.card-icon svg {
+		width: 24px;
+		height: 24px;
+	}
+
+	.card h3 {
+		font-size: 1.15rem;
+		margin-bottom: 0.6rem;
+	}
+
+	.card p {
+		color: var(--color-text-muted);
+		font-size: 0.95rem;
+	}
+</style>

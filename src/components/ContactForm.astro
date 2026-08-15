@@ -1,0 +1,168 @@
+---
+---
+
+<section class="contact" id="kontakt" data-animate>
+	<div class="container">
+		<h2>Kontakt</h2>
+		<p class="intro">
+			Hast du ein Projekt im Kopf? Schreib mir kurz, worum es geht – ich melde mich in der
+			Regel innerhalb von 1–2 Werktagen zurück.
+		</p>
+
+		<!-- TODO: Formular noch an ein Backend anbinden (z. B. Serverless Function, Formspree o. Ä.) -->
+		<form novalidate id="contact-form" class="form">
+			<div class="field">
+				<label for="name">Name</label>
+				<input type="text" id="name" name="name" autocomplete="name" required minlength="2" />
+				<span class="error" id="name-error" role="alert"></span>
+			</div>
+
+			<div class="field">
+				<label for="email">E-Mail</label>
+				<input type="email" id="email" name="email" autocomplete="email" required />
+				<span class="error" id="email-error" role="alert"></span>
+			</div>
+
+			<div class="field">
+				<label for="message">Nachricht</label>
+				<textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+				<span class="error" id="message-error" role="alert"></span>
+			</div>
+
+			<button type="submit" class="btn btn-primary">Nachricht senden</button>
+
+			<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+		</form>
+	</div>
+</section>
+
+<style>
+	.contact {
+		padding-block: 5rem 7rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	h2 {
+		font-size: clamp(1.8rem, 3vw, 2.4rem);
+	}
+
+	.intro {
+		color: var(--color-text-muted);
+		max-width: 60ch;
+		margin-top: 1rem;
+		font-size: 1.05rem;
+	}
+
+	.form {
+		margin-top: 2.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.field {
+		max-width: 560px;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	label {
+		font-weight: 600;
+		font-size: 0.95rem;
+	}
+
+	input,
+	textarea {
+		font-family: inherit;
+		font-size: 1rem;
+		color: var(--color-text);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		padding: 0.75rem 1rem;
+		resize: vertical;
+	}
+
+	input:focus,
+	textarea:focus {
+		border-color: var(--color-accent);
+	}
+
+	input[aria-invalid='true'],
+	textarea[aria-invalid='true'] {
+		border-color: #f87171;
+	}
+
+	.error {
+		color: #f87171;
+		font-size: 0.85rem;
+		min-height: 1.1em;
+	}
+
+	.form-status {
+		font-size: 0.95rem;
+		color: var(--color-accent);
+		min-height: 1.2em;
+	}
+
+	.btn {
+		align-self: flex-start;
+	}
+</style>
+
+<script>
+	const form = document.getElementById('contact-form') as HTMLFormElement | null;
+	const status = document.getElementById('form-status');
+
+	const fields = [
+		{
+			input: document.getElementById('name') as HTMLInputElement,
+			error: document.getElementById('name-error'),
+			validate: (value: string) => (value.trim().length >= 2 ? '' : 'Bitte gib deinen Namen ein (mind. 2 Zeichen).'),
+		},
+		{
+			input: document.getElementById('email') as HTMLInputElement,
+			error: document.getElementById('email-error'),
+			validate: (value: string) =>
+				/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? '' : 'Bitte gib eine gültige E-Mail-Adresse ein.',
+		},
+		{
+			input: document.getElementById('message') as HTMLTextAreaElement,
+			error: document.getElementById('message-error'),
+			validate: (value: string) =>
+				value.trim().length >= 10 ? '' : 'Bitte beschreibe dein Anliegen etwas ausführlicher (mind. 10 Zeichen).',
+		},
+	];
+
+	function validateField(field: (typeof fields)[number]) {
+		const message = field.validate(field.input.value);
+		if (field.error) field.error.textContent = message;
+		field.input.setAttribute('aria-invalid', message ? 'true' : 'false');
+		return !message;
+	}
+
+	fields.forEach((field) => {
+		field.input.addEventListener('blur', () => validateField(field));
+		field.input.addEventListener('input', () => {
+			if (field.input.getAttribute('aria-invalid') === 'true') validateField(field);
+		});
+	});
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+
+		const results = fields.map((field) => validateField(field));
+		const isValid = results.every(Boolean);
+
+		if (!isValid) {
+			if (status) status.textContent = '';
+			return;
+		}
+
+		// Kein Backend angebunden – Nachricht wird aktuell nirgendwo gespeichert/versendet.
+		if (status) status.textContent = 'Danke für deine Nachricht! Ich melde mich zeitnah bei dir.';
+		form.reset();
+		fields.forEach((field) => field.input.setAttribute('aria-invalid', 'false'));
+	});
+</script>
